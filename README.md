@@ -1,7 +1,7 @@
-# db2gsheets
+### db2gsheets
 A Python automation script to fetch data from a remote MySQL database via SSH and update it into a Google Sheet.
 
-### Features
+#### Features
 
 - Connects securely to a remote MySQL database over SSH using Paramiko.
 - Executes a SQL query defined in a configuration file.
@@ -15,7 +15,7 @@ A Python automation script to fetch data from a remote MySQL database via SSH an
 
 ---
 
-### Requirements
+#### Requirements
 
 - **Python** 3.8+
 - **Python packages**:
@@ -30,7 +30,7 @@ export GOOGLE_CLIENT_ID="your-client-id"
 export GOOGLE_CLIENT_SECRET="your-client-secret"
 ```
 
-### Configuration
+#### Configuration
 
 Create a `config1.ini` file with the following sections:
 ```bash
@@ -53,20 +53,20 @@ sheet_id = your_google_sheet_id
 tab_name = Sheet1
 ```
 
-### Usage
+#### Usage
 
 Run the script directly:
 ```bash
 python3 update_gsheet_from_rds_final.py
 ```
-### Workflow:
+#### Workflow:
 1. Connects to the SSH host.
 2. Authenticates and connects to the MySQL database.
 3. Executes the SQL query from the configuration.
 4. Parses the ASCII table output into header and rows.
 5. Updates the Google Sheet with the results, formatting the header row.
 
-### Example Output
+#### Example Output
 ```terminal
 🔗 Connecting to SSH...
 ⚡ Starting readdb2...
@@ -81,14 +81,14 @@ Parsed 120 rows.
 
 ⏱ Total execution time: 0 min 3.42 sec
 ```
-#### Google Sheet before and after:
+##### Google Sheet before and after:
 | ID | Name  | Email                                   | Status   | Created_at |
 | -- | ----- | --------------------------------------- | -------- | ---------- |
 | 1  | John  | [john@mail.com](mailto:john@mail.com)   | Active   | 2025-11-24 |
 | 2  | Alice | [alice@mail.com](mailto:alice@mail.com) | Inactive | 2025-11-23 |
 
-### Automation (Cron / Anacron)
-#### Using cron:
+#### Automation (Cron / Anacron)
+##### Using cron:
 Edit crontab:
 ```bash
 crontab -e
@@ -106,21 +106,21 @@ View cron logs:
 grep CRON /var/log/syslog
 ```
 
-## Troubleshooting
+#### Troubleshooting
 
-### MySQL Connection Issues
+##### MySQL Connection Issues
 - Verify SSH host, username, and key are correct.
 - Ensure MySQL user exists and has the proper password.
 
-### No Table Parsed / Empty Results
+#### No Table Parsed / Empty Results
 - Check your SQL query in the `[query]` section of `config1.ini`.
 - Make sure the query outputs a proper ASCII table format (not empty).
 
-### Google Sheets API Errors
+#### Google Sheets API Errors
 - Ensure `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` environment variables are set.
 - Confirm OAuth token `token.json` is valid or remove it to regenerate.
 
-### Cron Job Not Executing
+#### Cron Job Not Executing
 - Ensure the script is executable:  
   ```bash
   chmod +x update_gsheet_from_rds_final.py
